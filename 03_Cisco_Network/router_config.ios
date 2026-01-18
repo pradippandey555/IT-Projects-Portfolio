@@ -1,0 +1,31 @@
+! Cisco Router Configuration - Router-on-a-Stick
+version 15.1
+service timestamps debug datetime msec
+service timestamps log datetime msec
+hostname CoreRouter
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.10
+ description VLAN 10 - DATA
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+!
+interface GigabitEthernet0/0.20
+ description VLAN 20 - VOICE
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+!
+router ospf 1
+ router-id 1.1.1.1
+ network 192.168.10.0 0.0.0.255 area 0
+ network 192.168.20.0 0.0.0.255 area 0
+ passive-interface GigabitEthernet0/0.10
+!
+line vty 0 4
+ transport input ssh
+!
+end
